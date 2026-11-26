@@ -86,21 +86,13 @@ button:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.15);
 footer { text-align: center; padding: 28px 16px 40px; color: var(--soft); font-size: .9rem; }
 footer a { color: var(--soft); }
 
-.pet-image {
-  width: 200px;       /* 設定寵物寬度，高度會自動等比例縮放 */
-  height: auto;
-  user-select: none;
+.pet-img-wrapper {
+  position: relative;
+  width: 150px;   
+  height: 150px;  
   animation: breathe 2.5s ease-in-out infinite;
-  transition: transform 0.2s ease;
 }
 
-.pet-body {
-  width: 200px;       /* 設定寵物寬度，高度會自動等比例縮放 */
-  height: auto;
-  user-select: none;
-  animation: breathe 2.5s ease-in-out infinite;
-  transition: transform 0.2s ease;
-}
 .web-pet-container:hover .pet-image {
   transform: scale(1.15);
 }

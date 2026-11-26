@@ -25,35 +25,51 @@
       padding: 20px;
     }
 
-    /* 1. 桌寵外層容器：負責固定在左下角 */
     .web-pet-container {
       position: fixed;
-      bottom: 20px;       /* 距離視窗底部 20px */
-      left: 20px;         /* 距離視窗左側 20px */
-      z-index: 9999;      /* 確保桌寵永遠浮在網頁最上層，不被其他元素遮住 */
+      bottom: 20px;
+      left: 20px;
+      z-index: 9999;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      cursor: pointer;    /* 滑鼠移過去變成手指圖示 */
+      cursor: pointer;
     }
 
-    /* 2. 桌寵本體（這裡用 Emoji 示範，你可以換成 <img> 圖片或 GIF） */
-    .pet-body {
-      font-size: 64px;    /* 控制寵物大小 */
-      line-height: 1;
-      user-select: none;  /* 防止點擊時反白選取 */
-      animation: breathe 2.5s ease-in-out infinite; /* 套用呼吸動畫 */
-      transition: transform 0.2s ease;
+    /* 2. 圖片包裹層：用來讓兩張圖片重疊在同一位置 */
+    .pet-img-wrapper {
+      position: relative;
+      width: 120px;        /* 設定桌寵寬度 */
+      height: 120px;       /* 設定桌寵高度（建議與圖片比例一致） */
+      animation: breathe 2.5s ease-in-out infinite;
     }
 
-    /* 滑鼠移到寵物身上時的互動效果 */
-    .web-pet-container:hover .pet-body {
-      transform: scale(1.15) rotate(-5deg); /* 放大並微幅歪頭 */
+    /* 兩張圖片的共用樣式 */
+    .pet-img-wrapper img {
+      position: absolute;  /* 讓兩張圖疊在一起 */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* 保持圖片比例不變形 */
+      user-select: none;
+      transition: opacity 0.2s ease; /* 切換時的淡入淡出時間，想瞬間切換可改為 0s */
     }
 
-    /* 點擊寵物時的按壓回饋 */
-    .web-pet-container:active .pet-body {
-      transform: scale(0.95);
+    /* 預設狀態：顯示待機圖、隱藏互動圖 */
+    .pet-normal {
+      opacity: 1;
+    }
+    .pet-hover {
+      opacity: 0;
+    }
+
+    /* 滑鼠移到容器上時：隱藏待機圖、顯示互動圖 */
+    .web-pet-container:hover .pet-normal {
+      opacity: 0;
+    }
+    .web-pet-container:hover .pet-hover {
+      opacity: 1;
     }
 
     /* 3. 對話泡泡框 */
@@ -68,15 +84,12 @@
       margin-bottom: 8px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
       position: relative;
-      
-      /* 預設隱藏對話框 */
       opacity: 0;
       transform: translateY(10px);
       transition: all 0.3s ease;
-      pointer-events: none; /* 避免透明時擋到滑鼠點擊 */
+      pointer-events: none;
     }
 
-    /* 對話框下方的小三角形尖角 */
     .pet-speech::after {
       content: "";
       position: absolute;
@@ -87,20 +100,15 @@
       border-color: #333333 transparent transparent transparent;
     }
 
-    /* 滑鼠移到寵物上時，顯示對話框 */
+    /* 滑鼠移上去時顯示對話框 */
     .web-pet-container:hover .pet-speech {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* 4. 待機呼吸動畫（上下輕微浮動） */
     @keyframes breathe {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-6px);
-      }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .cover-image:hover {
@@ -127,7 +135,7 @@
     <div>
       <h1>入坑吧！</h1>
       <img src="images/250.svg" alt="millsage">
-      <p>一位喝了十年珍奶的大學生，用<strong>一個網頁</strong>告訴你：這個坑，跳下去就回不來了。</p>
+      <p>一個入坑兩個月就為這個樂隊畫了20張同人的我，用<strong>一個網頁</strong>告訴你：這個坑，跳下去就回不來了。</p>
     </div>
   </header>
 
@@ -273,8 +281,13 @@
 
    <div class="web-pet-container">
     <div class="pet-speech">將雙手滿載的幸福，獻給你。</div>
-    <img src="images/hota1.png" alt="桌寵" class="pet-image">
-   
+    
+    <div class="pet-img-wrapper">
+      <!-- 1. 平常待機的圖片 -->
+      <img src="images/hota1.png" alt="待機桌寵" class="pet-normal">
+      <!-- 2. 滑鼠移上去切換的圖片（可以是另一張 PNG 或動態 GIF） -->
+      <img src="images/hota2.png" alt="互動桌寵" class="pet-hover">
+    </div>
   </div>
   <audio id="bgMusic" src="music/millsage「鳴らす」【Official Music Video】.mp3" loop></audio>
 <script>
