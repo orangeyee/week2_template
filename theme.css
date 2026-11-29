@@ -20,6 +20,16 @@ body {
 a { color: var(--main); font-weight: 700; text-underline-offset: 4px; }
 img { max-width: 100%; }
 
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url("images/94edc57c043093e9cb95ba1f0619a512.png");
+  background-size: cover;        
+  background-position: center;   
+  background-repeat: no-repeat; 
+  background-attachment: fixed; 
+}
+
 /* ---------- header：大封面 ---------- */
 header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 48px;
@@ -86,13 +96,3 @@ button:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.15);
 footer { text-align: center; padding: 28px 16px 40px; color: var(--soft); font-size: .9rem; }
 footer a { color: var(--soft); }
 
-.pet-img-wrapper {
-  position: relative;
-  width: 150px;   
-  height: 150px;  
-  animation: breathe 2.5s ease-in-out infinite;
-}
-
-.web-pet-container:hover .pet-image {
-  transform: scale(1.15);
-}
